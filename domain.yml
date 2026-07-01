@@ -1,0 +1,149 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thank
+  - deny
+  - bot_challenge
+  - explain_adversary_capabilities
+  - explain_attack_types
+  - explain_security_concept
+  - explain_security_models
+  - explain_symmetric_concept
+  - compare_confusion_diffusion
+  - explain_symmetric_algorithm
+  - explain_symmetric_evolution
+  - explain_feistel
+  - explain_operation_modes
+  - compare_symmetric_algorithm
+  - explain_hash_concept
+  - explain_hash_algorithm
+  - compare_hash_algorithm
+  - explain_mac_concept
+  - compare_hash_mac
+  - explain_asymmetric_concept
+  - explain_asymmetric_algorithm
+  - compare_asymmetric_algorithm
+  - compare_rsa_dsa
+  - calculate_symmetric_metrics
+  - calculate_hash_metrics
+  - calculate_rsa_metrics
+
+entities:
+  - security_concept
+  - crypto_concept
+
+responses:
+  utter_greet:
+  - text: |
+      Bună ziua! Sunt Cryptera, asistentul tău virtual pentru studiul criptografiei.
+      Pot răspunde la întrebări despre fundamente de securitate, criptografie simetrică (AES, DES, 3DES),
+      funcții hash (MD5, SHA-256, SHA-512), mecanisme de autentificare (MAC, HMAC) și criptografie
+      asimetrică (RSA, DSA, Diffie-Hellman), sau pot rula benchmark-uri comparative în timp real.
+      Cu ce subiect dorești să începem?
+  - text: |
+      Salut! Sunt Cryptera, ghidul tău în lumea criptografiei.
+      Poți să mă întrebi despre fundamente de securitate, algoritmi simetrici (AES, DES, 3DES),
+      funcții hash (MD5, SHA-256, SHA-512), MAC și HMAC, sau criptografie asimetrică (RSA, DSA, Diffie-Hellman).
+      Pot și rula benchmark-uri de performanță direct în dashboard.
+      Ce vrei să explorăm astăzi?
+  - text: |
+      Bună! Sunt Cryptera, asistentul tău pentru criptografie.
+      Acoper fundamente de securitate, criptografie simetrică (AES, DES, 3DES), funcții hash
+      (MD5, SHA-256, SHA-512), mecanisme de autentificare (MAC, HMAC) și criptografie asimetrică
+      (RSA, DSA, Diffie-Hellman), plus benchmark-uri comparative live.
+      Cu ce pot să te ajut?
+
+  utter_iamabot:
+  - text: |
+      Sunt Cryptera, un asistent virtual specializat în criptografie. Cu ce te pot ajuta?
+  - text: |
+      Sunt un chatbot educațional numit Cryptera, specializat în criptografie. Ce dorești să explorezi?
+  - text: |
+      Mă numesc Cryptera și sunt un asistent virtual dedicat criptografiei. Cum te pot ajuta?
+
+  utter_goodbye:
+  - text: |
+      La revedere! A fost o plăcere să discutăm despre criptografie.
+      Dacă ai mai multe întrebări despre algoritmi, concepte sau benchmark-uri,
+      revin oricând ai nevoie.
+  - text: |
+      Pe curând! Sper că informațiile au fost utile.
+      Când vrei să continui explorarea criptografiei, sunt aici să te ajut.
+  - text: |
+      La revedere și mult succes! Dacă vrei să revii asupra oricărui concept
+      din criptografie, mă găsești oricând gata să răspund.
+
+  utter_thank:
+  - text: |
+      Cu plăcere! Mă bucur că explicațiile au fost utile.
+      Dacă vrei să aprofundezi orice concept din criptografie, să compari algoritmi
+      sau să rulezi un benchmark, sunt aici oricând.
+  - text: |
+      Mă bucur că informațiile ți-au fost de folos!
+      Poți reveni oricând cu întrebări despre algoritmi simetrici, asimetrici,
+      funcții hash sau mecanisme de autentificare.
+  - text: |
+      Cu plăcere! Este important să înțelegem bine aceste concepte.
+      Dacă mai vrei să explorăm alte subiecte din criptografie sau să rulăm
+      benchmark-uri comparative, spune-mi și continuăm.
+
+  utter_deny:
+  - text: |
+      Am înțeles. Dacă vrei să schimbăm subiectul sau să revenim
+      asupra acestuia mai târziu, spune-mi oricând.
+  - text: |
+      Nicio problemă! Când ești gata să continui sau să explorăm
+      alt subiect din criptografie, sunt aici.
+  - text: |
+      Am înțeles. Revin oricând dorești să continuăm
+      sau să abordăm un alt concept din criptografie.
+
+  utter_default:
+  - text: |
+      Nu am înțeles exact ce dorești. Poți reformula întrebarea?
+      Pot răspunde despre criptografie simetrică, asimetrică, funcții hash sau mecanisme de autentificare.
+  - text: |
+      Îmi pare rău, nu am reușit să înțeleg întrebarea ta.
+      Încearcă să reformulezi sau întreabă-mă despre un concept specific din criptografie.
+  - text: |
+      Nu sunt sigur că am înțeles corect. Poți să reformulezi?
+      Sunt aici să te ajut cu orice subiect din criptografie.
+      
+actions:
+  - utter_greet
+  - utter_goodbye
+  - utter_thank
+  - utter_deny
+  - utter_iamabot
+  - utter_default
+  - action_explain_adversary_capabilities
+  - action_explain_attack_types
+  - action_explain_security_concept
+  - action_explain_security_models
+  - action_explain_symmetric_concept
+  - action_compare_confusion_diffusion
+  - action_explain_symmetric_algorithm
+  - action_explain_symmetric_evolution
+  - action_explain_feistel
+  - action_explain_operation_modes
+  - action_explain_hash_concept
+  - action_explain_hash_algorithm
+  - action_compare_hash_algorithm
+  - action_explain_mac_concept
+  - action_compare_hash_mac
+  - action_compare_symmetric_algorithm
+  - action_explain_asymmetric_concept
+  - action_explain_asymmetric_algorithm
+  - action_compare_asymmetric_algorithm
+  - action_compare_rsa_dsa
+  - action_calculate_symmetric_metrics
+  - action_calculate_hash_metrics
+  - action_calculate_rsa_metrics
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+ 
