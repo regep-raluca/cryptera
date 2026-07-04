@@ -30,7 +30,7 @@ export default function RsaDashboard({ onClose, rsaData }: RsaDashboardProps) {
             </div>
             <div>
               <h2 className="font-semibold text-foreground flex items-center gap-2">
-                RSA Analytics
+                Benchmark Analytics
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/20 text-accent text-xs font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" /> LIVE
                 </span>

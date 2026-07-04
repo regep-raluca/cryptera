@@ -52,7 +52,7 @@ export default function HashDashboard({ onClose, hashData }: HashDashboardProps)
             </div>
             <div>
               <h2 className="font-semibold text-foreground flex items-center gap-2">
-                Hash Analytics
+                Benchmark Analytics
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/20 text-accent text-xs font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" /> LIVE
                 </span>
@@ -75,7 +75,7 @@ export default function HashDashboard({ onClose, hashData }: HashDashboardProps)
           <div className="glass rounded-xl p-5">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="font-semibold text-foreground">Comparație Algoritmi Hash</h3>
+                <h3 className="font-semibold text-foreground">Comparație algoritmi hash</h3>
                 <p className="text-xs font-mono text-muted-foreground mt-1">{">"} RADAR_ANALYSIS // REALTIME_METRICS</p>
               </div>
               <div className="flex items-center gap-4 text-xs font-mono">

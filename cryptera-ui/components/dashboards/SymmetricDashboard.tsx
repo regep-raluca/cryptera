@@ -1,7 +1,7 @@
 "use client";
 
 import { X, Activity, Timer, Binary, Cpu } from "lucide-react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import MetricCard from "../MetricCard";
 import CiphertextOutput from "../CiphertextOutput";
 
@@ -20,6 +20,48 @@ interface SymmetricDashboardProps {
   };
 }
 
+const CHART_KEYS = ["AES-CBC", "AES-ECB", "DES-CBC", "DES-ECB", "3DES-CBC", "3DES-ECB"];
+
+const FAMILY_COLOR: Record<string, string> = {
+  "AES-CBC": "oklch(0.80 0.18 185)",
+  "AES-ECB": "oklch(0.80 0.18 185)",
+  "DES-CBC": "oklch(0.75 0.17 160)",
+  "DES-ECB": "oklch(0.75 0.17 160)",
+  "3DES-CBC": "oklch(0.70 0.18 300)",
+  "3DES-ECB": "oklch(0.70 0.18 300)",
+};
+
+interface ChartDatum {
+  name: string;
+  time: number;
+}
+
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: { payload: ChartDatum }[];
+}
+
+function CustomTooltip({ active, payload }: CustomTooltipProps) {
+  if (!active || !payload || payload.length === 0) return null;
+  const datum = payload[0].payload;
+  return (
+    <div
+      style={{
+        backgroundColor: "oklch(0.12 0.02 260 / 0.95)",
+        border: "1px solid oklch(0.30 0.03 260 / 0.5)",
+        borderRadius: "12px",
+        fontFamily: "Fira Code, monospace",
+        fontSize: "12px",
+        padding: "10px 14px",
+        minWidth: "170px",
+      }}
+    >
+      <div style={{ color: "white", fontWeight: 600, marginBottom: "6px" }}>{datum.name}</div>
+      <div style={{ color: "oklch(0.80 0.18 185)" }}>Timp execuție: {datum.time}s</div>
+    </div>
+  );
+}
+
 export default function SymmetricDashboard({
   onClose,
   ciphertext,
@@ -27,6 +69,8 @@ export default function SymmetricDashboard({
   copied,
   benchmarkData,
 }: SymmetricDashboardProps) {
+  const activeKey = `${benchmarkData.algorithm}-${benchmarkData.mode}`;
+
   return (
     <div className="w-[70%] animate-in slide-in-from-right-10 duration-700">
       <div className="flex flex-col h-[calc(100vh-180px)] glass rounded-2xl overflow-hidden scanlines">
@@ -64,10 +108,10 @@ export default function SymmetricDashboard({
           <div className="glass rounded-xl p-5">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="font-semibold text-foreground">Comparație Performanță</h3>
+                <h3 className="font-semibold text-foreground">Comparație performanță</h3>
                 <p className="text-xs font-mono text-muted-foreground mt-1">{">"} TIME_VS_ALGORITHM // REALTIME_METRICS</p>
               </div>
-              {/* RESTAURAT: Legenda originală a graficului simetric cu culorile OKLCH mapate */}
+
               <div className="flex items-center gap-4 text-xs font-mono">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-[oklch(0.80_0.18_185)]" />
@@ -85,18 +129,33 @@ export default function SymmetricDashboard({
             </div>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={[
-                  { name: "AES-CBC", time: benchmarkData.results["AES-CBC"]?.time || 0 },
-                  { name: "AES-ECB", time: benchmarkData.results["AES-ECB"]?.time || 0 },
-                  { name: "DES-CBC", time: benchmarkData.results["DES-CBC"]?.time || 0 },
-                  { name: "DES-ECB", time: benchmarkData.results["DES-ECB"]?.time || 0 },
-                  { name: "3DES-CBC", time: benchmarkData.results["3DES-CBC"]?.time || 0 },
-                  { name: "3DES-ECB", time: benchmarkData.results["3DES-ECB"]?.time || 0 },
-                ]}>
+                <BarChart data={CHART_KEYS.map((name) => ({
+                  name,
+                  time: benchmarkData.results[name]?.time || 0,
+                }))}>
                   <XAxis dataKey="name" tick={{ fill: "oklch(0.60 0.01 250)", fontSize: 11, fontFamily: "Fira Code, monospace" }} axisLine={{ stroke: "oklch(0.30 0.03 260 / 0.5)" }} />
                   <YAxis tick={{ fill: "oklch(0.60 0.01 250)", fontSize: 11, fontFamily: "Fira Code, monospace" }} tickFormatter={(v) => `${v}s`} axisLine={{ stroke: "oklch(0.30 0.03 260 / 0.5)" }} />
-                  <Tooltip cursor={{ fill: "oklch(0.30 0.03 260 / 0.3)" }} contentStyle={{ backgroundColor: "oklch(0.12 0.02 260 / 0.95)", border: "1px solid oklch(0.30 0.03 260 / 0.5)", borderRadius: "12px", fontFamily: "Fira Code, monospace", fontSize: "12px" }} />
-                  <Bar dataKey="time" name="Timp execuție" fill="oklch(0.80 0.18 185)" radius={[6, 6, 0, 0]} style={{ filter: "drop-shadow(0 0 8px oklch(0.80 0.18 185 / 0.3))" }} />
+                  <Tooltip
+                    cursor={{ fill: "oklch(0.30 0.03 260 / 0.3)" }}
+                    content={<CustomTooltip />}
+                  />
+                  <Bar dataKey="time" name="Timp execuție" radius={[6, 6, 0, 0]}>
+                    {CHART_KEYS.map((name) => {
+                      const isActive = name === activeKey;
+                      return (
+                        <Cell
+                          key={name}
+                          fill={FAMILY_COLOR[name]}
+                          fillOpacity={isActive ? 1 : 0.35}
+                          style={
+                            isActive
+                              ? { filter: `drop-shadow(0 0 8px ${FAMILY_COLOR[name]} / 0.5))` }
+                              : undefined
+                          }
+                        />
+                      );
+                    })}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
